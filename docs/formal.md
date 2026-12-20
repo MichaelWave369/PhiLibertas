@@ -1,0 +1,5 @@
+# R09 formal models
+
+The five SMT-LIB models check a satisfiable witness and an unsatisfiable counterexample for each named property: identity retention, authorization separation, append-prefix preservation, a decreasing traversal measure, and witnessed-interaction classification. They model the stated premises; they do not prove the entire Python/SQLite implementation, OS custody, durability, collision resistance, or remote authenticity. The SMT witness in each file guards against vacuous checks due to inconsistent premises.
+
+Run with an existing Z3 command-line installation: `for p in formal/*.smt2; do echo "$p"; z3 "$p"; done` (POSIX shell); each should print `sat` then `unsat`. Alternatively run `python formal/check_smt.py /absolute/path/to/libz3.so`. The optional runner uses only the explicit local library; it installs nothing. Required hosted CI is dependency-free and runs the Python conformance suite, including the complete 512-graph three-node dependency enumeration against an independent closure algorithm, not the optional Z3 solver.
