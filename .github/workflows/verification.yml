@@ -1,0 +1,29 @@
+name: First Proof verification
+on:
+  pull_request:
+    branches: [main]
+  push:
+    branches: [main, 'relay/first-proof-*']
+permissions:
+  contents: read
+jobs:
+  local-conformance:
+    name: Local conformance
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    steps:
+      - name: Check out exact public source without credentials
+        shell: bash
+        run: |
+          set -euo pipefail
+          [[ "$GITHUB_SHA" =~ ^[0-9a-f]{40}$ ]]
+          git init --quiet .
+          git fetch --quiet --no-tags --depth=1 https://github.com/MichaelWave369/PhiLibertas.git "$GITHUB_SHA"
+          git checkout --quiet --detach FETCH_HEAD
+          test "$(git rev-parse HEAD)" = "$GITHUB_SHA"
+          git show -s --format='%H %s' HEAD
+      - name: Run dependency-free tests
+        shell: bash
+        run: |
+          python3 --version
+          python3 -m unittest discover -s tests -v
