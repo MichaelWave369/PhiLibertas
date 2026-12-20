@@ -1,0 +1,396 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:philibertas:phiir:v1",
+  "title": "PhiLibertas Inquiry Record v1",
+  "$defs": {
+    "id": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 128,
+      "pattern": "^[a-zA-Z0-9][-a-zA-Z0-9._:]{0,127}(?![\\s\\S])"
+    },
+    "text": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 8192,
+      "pattern": "[^\\x00-\\x20]",
+      "not": {
+        "pattern": "[\\ud800-\\udfff]"
+      }
+    },
+    "digest": {
+      "type": "string",
+      "pattern": "^[0-9a-f]{64}(?![\\s\\S])"
+    },
+    "optional_digest": {
+      "anyOf": [
+        {
+          "$ref": "#/$defs/digest"
+        },
+        {
+          "type": "null"
+        }
+      ]
+    },
+    "ids": {
+      "type": "array",
+      "maxItems": 256,
+      "uniqueItems": true,
+      "items": {
+        "$ref": "#/$defs/id"
+      }
+    },
+    "evidence": {
+      "enum": [
+        "example",
+        "counterexample",
+        "source_record",
+        "proof",
+        "observation",
+        "assertion"
+      ]
+    },
+    "relation": {
+      "enum": [
+        "supports",
+        "depends_on",
+        "contradicts",
+        "revises"
+      ]
+    },
+    "outcome": {
+      "enum": [
+        "verified",
+        "refuted",
+        "unsupported",
+        "undetermined",
+        "failed"
+      ]
+    },
+    "interaction": {
+      "enum": [
+        "observed",
+        "simulated",
+        "cached",
+        "page_readable",
+        "timed_out",
+        "server_error",
+        "denied"
+      ]
+    }
+  },
+  "oneOf": [
+    {
+      "type": "object",
+      "required": [
+        "schema",
+        "kind",
+        "id",
+        "statement",
+        "author_id"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "schema": {
+          "const": "philibertas.phiir.v1"
+        },
+        "kind": {
+          "const": "Claim"
+        },
+        "id": {
+          "$ref": "#/$defs/id"
+        },
+        "statement": {
+          "$ref": "#/$defs/text"
+        },
+        "author_id": {
+          "$ref": "#/$defs/id"
+        }
+      }
+    },
+    {
+      "type": "object",
+      "required": [
+        "schema",
+        "kind",
+        "id",
+        "source",
+        "attributed_to",
+        "classification",
+        "description"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "schema": {
+          "const": "philibertas.phiir.v1"
+        },
+        "kind": {
+          "const": "EvidenceRecord"
+        },
+        "id": {
+          "$ref": "#/$defs/id"
+        },
+        "source": {
+          "$ref": "#/$defs/text"
+        },
+        "attributed_to": {
+          "$ref": "#/$defs/text"
+        },
+        "classification": {
+          "$ref": "#/$defs/evidence"
+        },
+        "description": {
+          "$ref": "#/$defs/text"
+        }
+      }
+    },
+    {
+      "type": "object",
+      "required": [
+        "schema",
+        "kind",
+        "id",
+        "subject_id",
+        "object_id",
+        "relation"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "schema": {
+          "const": "philibertas.phiir.v1"
+        },
+        "kind": {
+          "const": "Relationship"
+        },
+        "id": {
+          "$ref": "#/$defs/id"
+        },
+        "subject_id": {
+          "$ref": "#/$defs/id"
+        },
+        "object_id": {
+          "$ref": "#/$defs/id"
+        },
+        "relation": {
+          "$ref": "#/$defs/relation"
+        }
+      }
+    },
+    {
+      "type": "object",
+      "required": [
+        "schema",
+        "kind",
+        "id",
+        "subject_id",
+        "subject_digest",
+        "verifier_id",
+        "method",
+        "outcome",
+        "evidence_ids",
+        "detail"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "schema": {
+          "const": "philibertas.phiir.v1"
+        },
+        "kind": {
+          "const": "VerificationResult"
+        },
+        "id": {
+          "$ref": "#/$defs/id"
+        },
+        "subject_id": {
+          "$ref": "#/$defs/id"
+        },
+        "subject_digest": {
+          "$ref": "#/$defs/digest"
+        },
+        "verifier_id": {
+          "$ref": "#/$defs/id"
+        },
+        "method": {
+          "$ref": "#/$defs/text"
+        },
+        "outcome": {
+          "$ref": "#/$defs/outcome"
+        },
+        "evidence_ids": {
+          "$ref": "#/$defs/ids"
+        },
+        "detail": {
+          "$ref": "#/$defs/text"
+        }
+      }
+    },
+    {
+      "type": "object",
+      "required": [
+        "schema",
+        "kind",
+        "id",
+        "subject_id",
+        "prior_digest",
+        "next_digest",
+        "author_id",
+        "reason"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "schema": {
+          "const": "philibertas.phiir.v1"
+        },
+        "kind": {
+          "const": "RevisionEvent"
+        },
+        "id": {
+          "$ref": "#/$defs/id"
+        },
+        "subject_id": {
+          "$ref": "#/$defs/id"
+        },
+        "prior_digest": {
+          "$ref": "#/$defs/digest"
+        },
+        "next_digest": {
+          "$ref": "#/$defs/digest"
+        },
+        "author_id": {
+          "$ref": "#/$defs/id"
+        },
+        "reason": {
+          "$ref": "#/$defs/text"
+        }
+      }
+    },
+    {
+      "type": "object",
+      "required": [
+        "schema",
+        "kind",
+        "id",
+        "subject_id",
+        "subject_digest",
+        "author_id",
+        "objection",
+        "evidence_ids"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "schema": {
+          "const": "philibertas.phiir.v1"
+        },
+        "kind": {
+          "const": "DissentRecord"
+        },
+        "id": {
+          "$ref": "#/$defs/id"
+        },
+        "subject_id": {
+          "$ref": "#/$defs/id"
+        },
+        "subject_digest": {
+          "$ref": "#/$defs/digest"
+        },
+        "author_id": {
+          "$ref": "#/$defs/id"
+        },
+        "objection": {
+          "$ref": "#/$defs/text"
+        },
+        "evidence_ids": {
+          "$ref": "#/$defs/ids"
+        }
+      }
+    },
+    {
+      "type": "object",
+      "required": [
+        "schema",
+        "kind",
+        "id",
+        "request_id",
+        "sender_id",
+        "responder_id",
+        "observer_id",
+        "nonce",
+        "request_digest",
+        "response_digest",
+        "classification"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "schema": {
+          "const": "philibertas.phiir.v1"
+        },
+        "kind": {
+          "const": "InteractionReceipt"
+        },
+        "id": {
+          "$ref": "#/$defs/id"
+        },
+        "request_id": {
+          "$ref": "#/$defs/id"
+        },
+        "sender_id": {
+          "$ref": "#/$defs/id"
+        },
+        "responder_id": {
+          "$ref": "#/$defs/id"
+        },
+        "observer_id": {
+          "$ref": "#/$defs/id"
+        },
+        "nonce": {
+          "$ref": "#/$defs/id"
+        },
+        "request_digest": {
+          "$ref": "#/$defs/digest"
+        },
+        "response_digest": {
+          "$ref": "#/$defs/optional_digest"
+        },
+        "classification": {
+          "$ref": "#/$defs/interaction"
+        }
+      }
+    },
+    {
+      "type": "object",
+      "required": [
+        "schema",
+        "kind",
+        "id",
+        "grant_id",
+        "actor_id",
+        "action",
+        "target_id"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "schema": {
+          "const": "philibertas.phiir.v1"
+        },
+        "kind": {
+          "const": "AuthorizationReference"
+        },
+        "id": {
+          "$ref": "#/$defs/id"
+        },
+        "grant_id": {
+          "$ref": "#/$defs/id"
+        },
+        "actor_id": {
+          "$ref": "#/$defs/id"
+        },
+        "action": {
+          "$ref": "#/$defs/id"
+        },
+        "target_id": {
+          "$ref": "#/$defs/id"
+        }
+      }
+    }
+  ]
+}
