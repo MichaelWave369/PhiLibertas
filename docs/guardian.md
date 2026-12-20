@@ -1,0 +1,5 @@
+# Guardian v1
+
+Only exact local claim creation and an offline fixture reservation are recognized. Trusted local operator code supplies grants and actor identity; an imported AuthorizationReference, successful proof, signature, or receipt is not a grant. Claims bind to canonical content, including ID and author. Deny absent, unknown, denied, expired, inactive, mismatched, revoked, prohibited and used grants. The action consumes the single-use grant before mutation, including if a later write fails. The clock must be monotonic and grants are bounded to five minutes.
+
+The Guardian is for trusted local application code. It is not an OS sandbox, remote identity provider or arbitrary callback/command runner. Grants and revocations are process-local. A new process starts with no authority unless explicitly provisioned anew. Do not replay a previous grant set after restart. Low-level journal and evidence tooling are trusted offline APIs, not public or agent-callable operations. No real endpoint, GitHub write, agent dispatch, tool invocation or production integration is permitted by these methods.
