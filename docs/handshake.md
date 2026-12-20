@@ -1,0 +1,5 @@
+# Offline ΦHandshake
+
+An exact, deadline-bound request reserves a single-use local grant and binds a unique nonce, sender, distinct responder, distinct observer, scenario and payload. A trusted in-process observer records actual exchanges with the fixed synthetic responder. Cached, page-readable, simulated, timed-out, denied and error cases do not qualify. Imported records never create an observation. A repeat review may confirm a known receipt but does not add a new exchange; attempts to re-run a spent nonce or pending token are refused.
+
+This is deliberately an offline reference: three distinct logical roles in one trusted local process, not three independently authenticated processes. The witness and duplicate history are scoped to a bounded process-local fixture session. A cold restart has no authority or witness state; there is no remote signature or replay guarantee. Only canonical hashes, not response payloads, are in the typed receipt. Receipt observation proves neither factual correctness nor permission for anything else.
