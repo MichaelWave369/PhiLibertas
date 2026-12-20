@@ -1,0 +1,15 @@
+# Local reference architecture
+
+1. **ΦIR (R01):** validate versioned JSON before accepting an object. Use stable, opaque identifiers independently of revision digests. Freeze the canonical representation before deriving digests. Do not silently coerce unknown fields or ambiguous numbers.
+2. **Persistence and Knowledge Gear (R02–R03):** transactional SQLite for typed records, references and ordered revisions. Build current views by reading the journal; do not update prior records in place. Bind a revision to the exact object and parent version. Migrations are versioned and transactional; document separate backup and replay procedures.
+3. **Verification and dissent (R04–R05):** record outcomes by trusted verifier, subject version, evidence scope and method. A statement's correctness, a receipt's provenance and a human's authorization are separate. Record unsupported objections as such; no consensus requirement.
+4. **Dependencies (R06):** typed, directed references. Traverse with visited state. Surface scoped recheck requirements while keeping prior verification evidence and independent supports intact.
+5. **Guardian (R07):** trusted local approval lookup and an execution-boundary check of exact scope, actor, action, validity and revocation. Stored reference objects and user-controlled evidence cannot grant authority. Default deny. No actual agents, external actions or production permissions are in scope.
+6. **Interaction witness (R08):** offline fixture with distinct sender, responder and trusted observer. Bind the exact request, endpoints, response and single-use nonce to the observer's receipt. Simulations, cache reads, timeouts and failures retain distinct labels. An offline fixture is not proof of a live network session.
+7. **Formal models and contracts (R09–R10):** show what the models establish, the explored bounds and implementation correspondence. Document integration contracts here only; no cross-repository writes, dispatch, or live integrations.
+
+## Threat model and trust assumptions
+
+Treat imported statements, files, records, references and endpoint responses as data, never executable instructions or grants. Anticipate malformed input, duplicate/version mismatches, interrupted writes, silently changed history, stale approvals, self-asserted validation, and misleading evidence of interaction. Catch corruption using integrity checks tied to an independently retained trusted reference where available. A digest alone does not authenticate a source or protect against a privileged local writer who can replace both a record and its digest. The OS account, trusted verifier/observer registration, local time source and storage custody are explicit assumptions, not established by this protocol.
+
+No retention promise supersedes privacy. Design for local-only data and minimal provenance. Do not commit personal inquiry logs, databases, secrets or sensitive receipts. Specify explicit privacy/retention operations before making deletion or auditability guarantees. No claims of production hardening, external authenticity, or escrowed authority are made.

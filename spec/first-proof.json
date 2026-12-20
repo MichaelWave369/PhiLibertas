@@ -1,0 +1,34 @@
+{
+  "schema": "philibertas.first-proof.v1",
+  "invariants": {
+    "phi01": "Identity",
+    "phi02": "Provenance",
+    "phi03": "Observation",
+    "phi04": "Verification",
+    "phi05": "Dissent",
+    "phi06": "Revision",
+    "phi07": "Dependency",
+    "phi08": "Sovereignty",
+    "phi09": "Composition"
+  },
+  "rungs": [
+    "R00",
+    "R01",
+    "R02",
+    "R03",
+    "R04",
+    "R05",
+    "R06",
+    "R07",
+    "R08",
+    "R09",
+    "R10"
+  ],
+  "experiments": [
+    "A",
+    "B",
+    "C",
+    "D",
+    "E"
+  ]
+}
