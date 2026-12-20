@@ -34,7 +34,9 @@ class FoundationTests(unittest.TestCase):
     def test_readme_links_and_original_license(self):
         import re
         readme = (ROOT / "README.md").read_text(encoding="utf-8")
-        self.assertIn("No runtime", readme)
+        self.assertIn("local reference and conformance only", readme)
+        self.assertIn("no live service or ecosystem integration is enabled", readme)
+        self.assertIn("not a production permission system", readme)
         for path in re.findall(r"\]\(([^)]+)\)", readme):
             with self.subTest(path=path):
                 self.assertTrue((ROOT / path).is_file())
