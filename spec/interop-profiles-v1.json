@@ -1,0 +1,114 @@
+{
+  "schema": "philibertas.interop-profiles.v1",
+  "profiles": {
+    "SuperPhiVessel": {
+      "records": [
+        "Claim",
+        "EvidenceRecord",
+        "DissentRecord",
+        "VerificationResult"
+      ],
+      "transport": "local-preview-only",
+      "import_status": "untrusted",
+      "mutation_authority": false
+    },
+    "PhiMadaPrime": {
+      "records": [
+        "Claim",
+        "DissentRecord",
+        "VerificationResult",
+        "RevisionEvent"
+      ],
+      "transport": "local-preview-only",
+      "import_status": "untrusted",
+      "mutation_authority": false
+    },
+    "PhiStream": {
+      "records": [
+        "EvidenceRecord",
+        "VerificationResult"
+      ],
+      "transport": "local-preview-only",
+      "import_status": "untrusted",
+      "mutation_authority": false
+    },
+    "PhiLemma": {
+      "records": [
+        "Claim",
+        "EvidenceRecord",
+        "VerificationResult"
+      ],
+      "transport": "local-preview-only",
+      "import_status": "untrusted",
+      "mutation_authority": false
+    },
+    "PhiInfinitum": {
+      "records": [
+        "Claim",
+        "EvidenceRecord",
+        "DissentRecord",
+        "RevisionEvent"
+      ],
+      "transport": "local-preview-only",
+      "import_status": "untrusted",
+      "mutation_authority": false
+    },
+    "PhiGenesis": {
+      "records": [
+        "Claim",
+        "Relationship",
+        "EvidenceRecord"
+      ],
+      "transport": "local-preview-only",
+      "import_status": "untrusted",
+      "mutation_authority": false
+    },
+    "Altermath": {
+      "records": [
+        "Claim",
+        "Relationship",
+        "VerificationResult"
+      ],
+      "transport": "local-preview-only",
+      "import_status": "untrusted",
+      "mutation_authority": false
+    },
+    "PhiField": {
+      "records": [
+        "EvidenceRecord",
+        "VerificationResult"
+      ],
+      "transport": "local-preview-only",
+      "import_status": "untrusted",
+      "mutation_authority": false
+    },
+    "PhiEquivalence": {
+      "records": [
+        "Claim",
+        "Relationship",
+        "VerificationResult"
+      ],
+      "transport": "local-preview-only",
+      "import_status": "untrusted",
+      "mutation_authority": false
+    },
+    "Browsallax": {
+      "records": [
+        "EvidenceRecord",
+        "InteractionReceipt"
+      ],
+      "transport": "local-preview-only",
+      "import_status": "untrusted",
+      "mutation_authority": false
+    },
+    "Guardian": {
+      "records": [
+        "VerificationResult",
+        "InteractionReceipt"
+      ],
+      "transport": "local-preview-only",
+      "import_status": "untrusted",
+      "mutation_authority": false
+    }
+  }
+}
